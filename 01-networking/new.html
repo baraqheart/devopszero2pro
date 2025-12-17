@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux File System Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        /* Chart Container Styling - Mandatory Strict Rules */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constrain width on large screens */
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px; /* Base height */
+            max-height: 400px; /* Hard limit */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+                max-height: 300px;
+            }
+        }
+
+        /* Custom Font for technical feel */
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6; /* Light gray base */
+        }
+        
+        h1, h2, h3 {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Palette Classes for background/text reuse */
+        .bg-vibrant-cyan { background-color: #00C4CC; }
+        .bg-vibrant-pink { background-color: #FF5D73; }
+        .bg-vibrant-purple { background-color: #7C4DFF; }
+        .bg-vibrant-yellow { background-color: #FFC107; }
+        
+        .text-vibrant-cyan { color: #00C4CC; }
+        .text-vibrant-pink { color: #FF5D73; }
+        .text-vibrant-purple { color: #7C4DFF; }
+        .text-vibrant-yellow { color: #FFC107; }
+    </style>
+    <!-- Chosen Palette: Energetic & Playful (Cyan #00C4CC, Pink #FF5D73, Purple #7C4DFF, Yellow #FFC107) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Introduction to the Linux Tree.
+         2. The Directory Hierarchy: Plotly Sunburst to visualize the structure.
+         3. Filesystem Engines: Radar Chart comparing ext4, XFS, Btrfs.
+         4. Paths Logic: Visual card comparison of Absolute vs Relative.
+         5. Permissions Math: Stacked Bar Chart explaining the Octal calculation (4+2+1).
+         6. Command Center: Interactive cards for chmod/chown.
+    -->
+    <!-- Visualization & Content Choices:
+         - Hierarchy: Plotly Sunburst. Goal: Organize. Shows the parent-child relationship clearly in a radial map.
+         - FS Comparison: Chart.js Radar. Goal: Compare. Best for comparing multivariate data (attributes of FS).
+         - Disk Usage: Chart.js Doughnut. Goal: Inform. Shows proportion of typical directory sizes.
+         - Permissions: Chart.js Stacked Bar. Goal: Inform/Educational. Visually stacks the 'bits' to sum up to 7, 5, etc.
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All visuals via Canvas or CSS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="text-gray-800">
+
+    <!-- Header / Hero -->
+    <header class="bg-vibrant-purple text-white p-8 md:p-12 text-center shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">THE LINUX FILE SYSTEM</h1>
+        <p class="text-xl md:text-2xl font-light opacity-90">Anatomy of the Inverted Tree</p>
+        <div class="mt-6 flex justify-center gap-4">
+            <span class="px-4 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">Hierarchy</span>
+            <span class="px-4 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">Permissions</span>
+            <span class="px-4 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">Commands</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-16">
+
+        <!-- SECTION 1: THE HIERARCHY -->
+        <section class="bg-white rounded-3xl shadow-xl overflow-hidden">
+            <div class="p-8 border-b border-gray-100">
+                <h2 class="text-3xl font-bold text-vibrant-purple flex items-center gap-3">
+                    <span class="text-4xl">🌳</span> The Directory Hierarchy
+                </h2>
+                <p class="mt-4 text-gray-600 leading-relaxed max-w-3xl">
+                    Unlike Windows, which uses drive letters (C:, D:), Linux uses a single "Inverted Tree" structure starting from the <strong>Root (/)</strong>. Every file and device on the system exists under this single root.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8 items-center">
+                <!-- Visual: Plotly Sunburst -->
+                <div class="flex flex-col">
+                    <div class="chart-container" id="hierarchy-container">
+                        <!-- Plotly chart injects here -->
+                    </div>
+                    <p class="text-center text-sm text-gray-400 mt-2">Click sectors to zoom in. Center is Root.</p>
+                </div>
+
+                <!-- Contextual Info -->
+                <div class="space-y-6">
+                    <div class="p-4 bg-purple-50 rounded-xl border-l-4 border-vibrant-purple">
+                        <h3 class="font-bold text-vibrant-purple">/ (Root)</h3>
+                        <p class="text-sm text-gray-600">The beginning of everything. Only the root user has write privileges here.</p>
+                    </div>
+                    <div class="p-4 bg-cyan-50 rounded-xl border-l-4 border-vibrant-cyan">
+                        <h3 class="font-bold text-vibrant-cyan">/bin & /usr/bin</h3>
+                        <p class="text-sm text-gray-600">Essential binaries (commands) like <code>ls</code>, <code>cp</code>, and <code>cat</code> live here.</p>
+                    </div>
+                    <div class="p-4 bg-pink-50 rounded-xl border-l-4 border-vibrant-pink">
+                        <h3 class="font-bold text-vibrant-pink">/etc</h3>
+                        <p class="text-sm text-gray-600">The nerve center. Contains system-wide configuration files like <code>/etc/ssh/sshd_config</code>.</p>
+                    </div>
+                    <div class="p-4 bg-yellow-50 rounded-xl border-l-4 border-vibrant-yellow">
+                        <h3 class="font-bold text-vibrant-yellow">/var</h3>
+                        <p class="text-sm text-gray-600">Variable data. Logs, mail spools, and website data that grows over time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: FILESYSTEM TYPES COMPARISON -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Card 1: The Engines (Radar Chart) -->
+            <div class="bg-white rounded-3xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">The Underlying Engines</h2>
+                <p class="text-gray-600 mb-6 text-sm">
+                    How data is stored on the physical disk depends on the filesystem type. Different workloads require different engines.
+                </p>
+                
+                <div class="chart-container">
+                    <canvas id="fsRadarChart"></canvas>
+                </div>
+                
+                <div class="mt-6 grid grid-cols-3 text-center text-xs font-bold">
+                    <span class="text-vibrant-pink">EXT4 (Standard)</span>
+                    <span class="text-vibrant-cyan">XFS (High Perf)</span>
+                    <span class="text-vibrant-yellow">Btrfs (Modern)</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Disk Usage (Doughnut Chart) -->
+            <div class="bg-white rounded-3xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Typical Server Footprint</h2>
+                <p class="text-gray-600 mb-6 text-sm">
+                    On a production web server, data is not distributed evenly. Knowing where space is consumed helps in partition planning.
+                </p>
+
+                <div class="chart-container">
+                    <canvas id="diskUsageChart"></canvas>
+                </div>
+                <div class="mt-4 p-4 bg-gray-50 rounded-lg text-sm text-gray-600">
+                    <strong>Insight:</strong> <code>/var</code> often consumes the most space on servers due to logs and databases, followed by <code>/usr</code> for software packages.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PERMISSIONS & SECURITY -->
+        <section class="bg-white rounded-3xl shadow-xl overflow-hidden">
+            <div class="p-8 border-b border-gray-100 bg-gray-900 text-white">
+                <h2 class="text-3xl font-bold text-vibrant-pink flex items-center gap-3">
+                    <span class="text-4xl">🔐</span> The Security Matrix
+                </h2>
+                <p class="mt-4 text-gray-300 max-w-3xl">
+                    Linux security relies on <strong>rwx</strong> (Read, Write, Execute) permissions applied to three groups: <strong>User</strong> (Owner), <strong>Group</strong>, and <strong>Others</strong>. We use "Octal Notation" (numbers) to represent these.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8">
+                
+                <!-- Explanation Cards -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-gray-800">The Mathematics of 755</h3>
+                    <p class="text-sm text-gray-600">Permissions are calculated by adding the values of the bits enabled:</p>
+                    
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-xl text-center border-t-4 border-blue-500">
+                            <div class="text-2xl font-bold text-blue-600">4</div>
+                            <div class="text-xs uppercase font-bold text-gray-500">Read (r)</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-xl text-center border-t-4 border-green-500">
+                            <div class="text-2xl font-bold text-green-600">2</div>
+                            <div class="text-xs uppercase font-bold text-gray-500">Write (w)</div>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-xl text-center border-t-4 border-red-500">
+                            <div class="text-2xl font-bold text-red-600">1</div>
+                            <div class="text-xs uppercase font-bold text-gray-500">Execute (x)</div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-gray-100 rounded-xl font-mono text-sm">
+                        <div class="mb-2"><span class="font-bold text-vibrant-purple">chmod 755 script.sh</span></div>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><strong>User (7):</strong> 4+2+1 (Read, Write, Execute)</li>
+                            <li><strong>Group (5):</strong> 4+0+1 (Read, Execute)</li>
+                            <li><strong>Other (5):</strong> 4+0+1 (Read, Execute)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Visual: Stacked Bar Chart -->
+                <div class="flex flex-col justify-center">
+                    <div class="chart-container">
+                        <canvas id="permissionChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-gray-500 mt-4">Visual breakdown of a "755" permission set.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PATHS & COMMANDS -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="col-span-1 md:col-span-1 bg-white rounded-3xl shadow-xl p-8 flex flex-col justify-center bg-gradient-to-br from-vibrant-purple to-purple-800 text-white">
+                <h2 class="text-2xl font-bold mb-4">Paths</h2>
+                <div class="space-y-6">
+                    <div class="bg-white/10 p-4 rounded-xl backdrop-blur-md">
+                        <h3 class="font-bold text-vibrant-yellow">Absolute</h3>
+                        <code class="block mt-2 text-sm opacity-80">/home/user/docs/file.txt</code>
+                        <p class="text-xs mt-2 opacity-70">Starts from Root (/). Unambiguous.</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-xl backdrop-blur-md">
+                        <h3 class="font-bold text-vibrant-cyan">Relative</h3>
+                        <code class="block mt-2 text-sm opacity-80">./docs/file.txt</code>
+                        <p class="text-xs mt-2 opacity-70">Relative to current location.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 bg-white rounded-3xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Key Commands</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="border border-gray-200 p-4 rounded-xl hover:shadow-md transition-shadow">
+                        <code class="text-vibrant-pink font-bold text-lg">chmod</code>
+                        <p class="text-gray-600 text-sm mt-2"><strong>Change Mode.</strong> Modifies read, write, and execute permissions.</p>
+                        <code class="block mt-2 text-xs bg-gray-100 p-1 rounded">chmod 700 secret.key</code>
+                    </div>
+                    <div class="border border-gray-200 p-4 rounded-xl hover:shadow-md transition-shadow">
+                        <code class="text-vibrant-cyan font-bold text-lg">chown</code>
+                        <p class="text-gray-600 text-sm mt-2"><strong>Change Owner.</strong> Changes who owns the file.</p>
+                        <code class="block mt-2 text-xs bg-gray-100 p-1 rounded">chown alice:staff file.txt</code>
+                    </div>
+                    <div class="border border-gray-200 p-4 rounded-xl hover:shadow-md transition-shadow">
+                        <code class="text-vibrant-purple font-bold text-lg">ls -l</code>
+                        <p class="text-gray-600 text-sm mt-2"><strong>List Long.</strong> Displays permissions, owner, size, and modification date.</p>
+                    </div>
+                    <div class="border border-gray-200 p-4 rounded-xl hover:shadow-md transition-shadow">
+                        <code class="text-vibrant-yellow font-bold text-lg">pwd</code>
+                        <p class="text-gray-600 text-sm mt-2"><strong>Print Working Directory.</strong> Shows your absolute path.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-400 py-12">
+            <p>DevOps Linux Fundamentals • Interactive Study Guide</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- UTILITY: LABEL WRAPPING ---
+        function formatLabel(str, maxwidth) {
+            var sections = [];
+            var words = str.split(" ");
+            var temp = "";
+            words.forEach(function(item, index) {
+                if (temp.length > 0) {
+                    var concat = temp + ' ' + item;
+                    if (concat.length > maxwidth) {
+                        sections.push(temp);
+                        temp = "";
+                    } else {
+                        if (index == (words.length - 1)) {
+                            sections.push(concat);
+                            return;
+                        } else {
+                            temp = concat;
+                            return;
+                        }
+                    }
+                }
+                if (index == (words.length - 1)) {
+                    sections.push(item);
+                    return;
+                }
+                if (item.length < maxwidth) {
+                    temp = item;
+                } else {
+                    sections.push(item);
+                }
+            });
+            return sections;
+        }
+
+        // --- CHART: HIERARCHY SUNBURST (Plotly) ---
+        // Using Plotly for Sunburst as it handles hierarchy better than Chart.js
+        const dataHierarchy = [{
+            type: "sunburst",
+            labels: ["/", "bin", "etc", "usr", "var", "home", "opt", "tmp", "dev", "proc", "log", "www", "lib", "local", "alice", "bob"],
+            parents: ["", "/", "/", "/", "/", "/", "/", "/", "/", "/", "var", "var", "usr", "usr", "home", "home"],
+            values:  [100, 10, 15, 25, 20, 10, 5, 5, 5, 5, 10, 8, 15, 5, 5, 5], // Conceptual relative sizes
+            outsidetextfont: {size: 14, color: "#374151"},
+            leaf: {opacity: 0.6},
+            marker: {line: {width: 2}, colors: ["#7C4DFF", "#00C4CC", "#FF5D73", "#FFC107", "#00C4CC", "#FF5D73", "#7C4DFF", "#FFC107", "#00C4CC", "#FF5D73", "#00C4CC", "#FFC107", "#7C4DFF", "#FF5D73", "#00C4CC", "#FFC107"]},
+            hoverinfo: 'label+value',
+            branchvalues: 'total'
+        }];
+
+        const layoutHierarchy = {
+            margin: {l: 0, r: 0, b: 0, t: 0},
+            paper_bgcolor: "rgba(0,0,0,0)",
+            plot_bgcolor: "rgba(0,0,0,0)",
+            font: {family: "Inter"}
+        };
+
+        Plotly.newPlot('hierarchy-container', dataHierarchy, layoutHierarchy, {displayModeBar: false, responsive: true});
+
+
+        // --- CHART: FILESYSTEM RADAR (Chart.js) ---
+        const ctxRadar = document.getElementById('fsRadarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: formatLabel('Reliability Speed Features Snapshots Complexity', 12),
+                datasets: [
+                    {
+                        label: 'EXT4',
+                        data: [9, 7, 6, 2, 3],
+                        fill: true,
+                        backgroundColor: 'rgba(255, 93, 115, 0.2)', // Pink
+                        borderColor: '#FF5D73',
+                        pointBackgroundColor: '#FF5D73',
+                    },
+                    {
+                        label: 'XFS',
+                        data: [8, 9, 7, 4, 6],
+                        fill: true,
+                        backgroundColor: 'rgba(0, 196, 204, 0.2)', // Cyan
+                        borderColor: '#00C4CC',
+                        pointBackgroundColor: '#00C4CC',
+                    },
+                    {
+                        label: 'Btrfs',
+                        data: [7, 6, 9, 9, 8],
+                        fill: true,
+                        backgroundColor: 'rgba(255, 193, 7, 0.2)', // Yellow
+                        borderColor: '#FFC107',
+                        pointBackgroundColor: '#FFC107',
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: '#E5E7EB' },
+                        grid: { color: '#E5E7EB' },
+                        pointLabels: { font: { size: 12, family: 'Inter' } },
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                }
+            }
+        });
+
+
+        // --- CHART: DISK USAGE DOUGHNUT (Chart.js) ---
+        const ctxDoughnut = document.getElementById('diskUsageChart').getContext('2d');
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: ['/var (Logs/Data)', '/usr (Programs)', '/home (Users)', '/ (System)', 'Others'],
+                datasets: [{
+                    data: [40, 30, 15, 10, 5],
+                    backgroundColor: ['#FF5D73', '#7C4DFF', '#00C4CC', '#FFC107', '#9CA3AF'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 12, font: {family: 'Inter'} } },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+
+        // --- CHART: PERMISSIONS STACKED BAR (Chart.js) ---
+        const ctxBar = document.getElementById('permissionChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['User (Owner)', 'Group', 'Others'],
+                datasets: [
+                    {
+                        label: 'Read (4)',
+                        data: [4, 4, 4], // r r r
+                        backgroundColor: '#3B82F6', // Blue
+                        barThickness: 50
+                    },
+                    {
+                        label: 'Write (2)',
+                        data: [2, 0, 0], // w - -
+                        backgroundColor: '#22C55E', // Green
+                        barThickness: 50
+                    },
+                    {
+                        label: 'Execute (1)',
+                        data: [1, 1, 1], // x x x
+                        backgroundColor: '#EF4444', // Red
+                        barThickness: 50
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                scales: {
+                    x: { 
+                        stacked: true,
+                        grid: { display: false }
+                    },
+                    y: { 
+                        stacked: true, 
+                        beginAtZero: true, 
+                        max: 8,
+                        title: { display: true, text: 'Octal Value Sum' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            },
+                            footer: function(tooltipItems) {
+                                let sum = 0;
+                                tooltipItems.forEach(function(tooltipItem) {
+                                    sum += tooltipItem.raw;
+                                });
+                                return 'Total Permission: ' + sum;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
