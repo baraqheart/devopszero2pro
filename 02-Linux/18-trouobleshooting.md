@@ -1,4 +1,3 @@
-Here is a guide to **Troubleshooting & Diagnostics**, focusing on the tools professionals use to identify the root cause of system failures.
 
 -----
 
@@ -153,5 +152,3 @@ sudo reboot
 *The system will perform a check during the next boot sequence.*
 
 -----
-
-### **Would you like to try a "debugging simulation" where I give you a set of symptoms (e.g., "Web server is 502ing and disk is loud"), and you tell me which command you'd run first?**

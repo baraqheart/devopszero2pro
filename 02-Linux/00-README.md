@@ -1,7 +1,7 @@
 
 ---
 
-## **Linux for DevOps Curriculum**
+## **Linux**
 
 ## **1. Linux Fundamentals**
 
@@ -12,7 +12,16 @@
 
 ---
 
-## **2. File System hierarchy & Directory Structure**
+## **2. File & Directory Operations**
+
+* Basic commands (ls, cd, pwd, mkdir, rm, cp, mv)
+* Searching files (find, locate)
+* Searching inside files (grep, egrep)
+* Viewing file content (cat, less, tail, head)
+
+---
+
+## **3. File System hierarchy & Directory Structure**
 
 * Linux directory hierarchy (/bin, /etc, /usr, /var, /opt, /home)
 * Filesystem types (ext4, xfs, btrfs)
@@ -22,14 +31,6 @@
 
 ---
 
-## **3. File & Directory Operations**
-
-* Basic commands (ls, cd, pwd, mkdir, rm, cp, mv)
-* Searching files (find, locate)
-* Searching inside files (grep, egrep)
-* Viewing file content (cat, less, tail, head)
-
----
 
 ## **4. Working With Text & Streams**
 
@@ -152,11 +153,10 @@
 
 ---
 
-## **17. Hands-On Practice Blueprint**
+## **17. Hands-On Practice**
 
 * Create users/groups and configure sudo privileges
 * Write shell scripts for automation (loops, conditions, functions)
-* Configure and analyze systemd services
 * Create and inspect LVM volumes
 * Set up SSH key-based login
 * Monitor system performance in real time (top, vmstat, iostat)

@@ -104,10 +104,3 @@ set -euo pipefail
 2.  **`-u`**: Exit if you try to use an undefined variable (prevents `rm -rf /$UNSET_VAR`).
 3.  **`-o pipefail`**: If a command in a pipe fails (e.g., `fail | grep foo`), the whole pipeline fails.
 
-This concludes the standard DevOps technical roadmap topics.
-
-**Would you like me to:**
-
-1.  Create a comprehensive **summary/cheat sheet** of all the commands we've discussed?
-2.  Generate a **practical final exam** scenario where you have to debug a broken server using these concepts?
-3.  Dive into a new domain like **Git/Version Control** or **Docker/Containers**?

@@ -1,5 +1,3 @@
-Here is the breakdown of Linux storage management. In the cloud era, you might rely on EBS or managed disks, but understanding what happens *inside* the OS is critical when you need to resize a database volume without downtime or recover a corrupted boot sector.
-
 -----
 
 ### **Disk Identification**

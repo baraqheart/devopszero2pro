@@ -1,4 +1,3 @@
-Here is the breakdown of securing your Linux infrastructure. In DevOps, security isn't just the security team's job; it's baked into how you configure every server. If you deploy a server with default settings, it will likely be compromised within minutes.
 
 -----
 
@@ -27,7 +26,7 @@ SSH is the front door to your server. You need to put a heavy lock on it.
       * `PermitRootLogin no`: Force users to login as a regular user and use `sudo`. This adds an audit trail and an extra layer of protection.
       * `PasswordAuthentication no`: Disable password login entirely. If an attacker tries to brute-force a password, the server simply disconnects them immediately because it only accepts keys.
 
-> **Pro Tip:** Always test your new SSH config in a **new** terminal window before closing your current session. If you messed up the config and close your session, you are locked out forever.
+> **Pro Tip:** Always test your new SSH config in a **new** terminal window before closing your current session to avoid being locked out of your server.
 
 -----
 
@@ -58,13 +57,10 @@ A firewall controls network traffic entering and leaving your server. If a servi
 
 Standard permissions (Owner/Group/Other) are called "Discretionary Access Control." SELinux and AppArmor add a second layer called "Mandatory Access Control" (MAC). Even if you set a file to `chmod 777`, MAC can still block access if the application isn't *labeled* correctly.
 
-  * **What they do:** They confine applications. If your web server is hacked, MAC prevents it from reading `/etc/shadow` or writing to `/boot`, even if the permissions say it technically could.
+ They confine applications. If your web server is hacked, MAC prevents it from reading `/etc/shadow` or writing to `/boot`, even if the permissions say it technically could.
   * **SELinux (Security-Enhanced Linux)**: Used in RHEL/CentOS. It uses a labeling system (contexts).
       * **Enforcing:** The security policy is active and blocking violations.
       * **Permissive:** The policy logs violations but does **not** block them. This is crucial for debugging. If an app fails, switch to Permissive. If it starts working, you know it's an SELinux issue.
       * *Check status:* `sestatus`
   * **AppArmor**: Used in Ubuntu/Debian. It uses path-based profiles. It is generally considered easier to learn than SELinux but slightly less granular.
 
-**DevOps Reality:** Many junior engineers instantly disable SELinux (`setenforce 0`) when setting up a server because it "breaks things." **Don't be that person.** Learn to read the audit logs and adjust the policies. Disabling it removes a critical safety net.
-
-This concludes the topics you requested. I can provide a final wrap-up or discuss next steps if you are building a specific learning path (e.g., towards Cloud or Kubernetes). How would you like to proceed?

@@ -1,10 +1,11 @@
-Here is the breakdown of scheduling tasks in Linux. In DevOps, if you are running a task manually more than twice, you should automate it.
 
 ---
 
 ### **Cron Syntax**
 
-The cron daemon is the heartbeat of Linux automation. It checks configuration files every minute to see if a job should run. The syntax consists of five fields followed by the command to execute.
+The cron daemon is the heartbeat of Linux automation. If you constantly need to run or perform tasks more than two time, automate it.
+It checks configuration files every minute to see if a job should run. 
+The syntax consists of five fields followed by the command to execute.
 
 
 

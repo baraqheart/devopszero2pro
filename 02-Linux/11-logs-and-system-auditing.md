@@ -1,8 +1,4 @@
-
-Here is the breakdown of how to track what is happening on your system. 
-
-In DevOps, logs are your primary source of truth. When something breaks, "check the logs" is always step one.
-
+ 
 -----
 
 ### **Log Files Location (`/var/log`)**
@@ -41,22 +37,3 @@ Modern Linux distros (using `systemd`) have moved beyond plain text files to a b
           * *Command:* `journalctl --since "1 hour ago"`
       * *Filter by Priority:*
           * *Command:* `journalctl -p err` (Show me only errors and critical failures).
-
-> **Pro Tip:** If your disk is filling up, check the journal size. You can vacuum old logs safely: `journalctl --vacuum-time=2d` (delete logs older than 2 days).
-
-### **Auditing Basics (`auditd`)**
-
-Standard logs tell you *what* happened (e.g., "Service stopped"). The Audit Daemon (`auditd`) tells you *who* did it and precisely *how*. It is required for compliance (SOC2, HIPAA, PCI-DSS).
-
-  * **`auditd`**: The daemon that listens for specific kernel events.
-  * **`ausearch`**: The tool to query audit logs (which are stored in `/var/log/audit/audit.log`).
-      * *Scenario:* A critical configuration file was deleted, and you need to know which user did it.
-      * *Command:* `ausearch -f /etc/passwd` (Search for events involving this specific file).
-  * **`auditctl`**: Used to set up rules.
-      * *Example:* Watch a file for any write/change (w) or attribute change (a) and tag it with a key ("passwd\_change").
-        ```bash
-        auditctl -w /etc/passwd -p wa -k passwd_change
-        ```
-
-This level of logging is "noisy." You usually only enable `auditd` on specific, sensitive files or binaries, rather than the whole system.
-

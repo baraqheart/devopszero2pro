@@ -1,8 +1,8 @@
-Here is the breakdown of remote access. SSH (Secure Shell) is the primary way you will interact with Linux servers. It effectively replaces the monitor and keyboard of the machine.
 
 -----
 
 ### **SSH Configuration**
+SSH (Secure Shell) is the primary way you will interact with Linux servers. 
 
 There are two sides to SSH: the **Client** (your laptop) and the **Server** (the remote machine).
 
@@ -77,4 +77,3 @@ You often need to move files, not just text.
           * `-z` (Compress): Compresses data during transfer to save bandwidth.
       * *Example:* `rsync -avz ./website/ user@web-prod:/var/www/html/`
 
-**This covers the core topics you requested. Are you ready for a final wrap-up, or would you like to see a "Final Exam" scenario to test your knowledge?**
