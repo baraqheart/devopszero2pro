@@ -1,4 +1,4 @@
-# Networking Concepts for DevOps
+# Networking 
 
 ## Introduction to Networks
 
