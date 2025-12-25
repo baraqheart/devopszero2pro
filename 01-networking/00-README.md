@@ -1,9 +1,7 @@
-Understood.
-Here is the **Networking Basics Curriculum** with **subtopics inside parentheses**, arranged under their main topics with indentation.
 
 ---
 
-# **Networking Basics Curriculum (Subtopics in Parentheses)**
+# **Networking Basics**
 
 ## **1. Foundations of Computer Networking**
 

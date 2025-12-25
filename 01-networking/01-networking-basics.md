@@ -1,7 +1,3 @@
-As a DevOps Engineer, I've spent a lot of time debugging connectivity issues, and frankly, 90% of the time it comes down to these fundamentals.
-
-You need to understand exactly how data moves from point A to point B before you can automate or secure it.
-
 
 ### **1. Network Types: LAN, WAN, MAN**
 
