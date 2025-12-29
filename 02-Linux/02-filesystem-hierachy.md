@@ -1,6 +1,8 @@
 ## **2. File System Hierarchy & Directory Structure**
 
-In Linux, everything is a file, and everything lives under a single root directory (`/`). Unlike Windows, which uses drive letters (`C:\`, `D:\`), Linux mounts different storage devices onto branches of this single tree. Understanding where things live is crucial when writing automation scripts or troubleshooting where an application is trying to write logs.
+In Linux, everything is a file, and everything lives under a single root directory (`/`). Unlike Windows, which uses drive letters (`C:\`, `D:\`).
+
+Linux mounts different storage devices onto branches of this single tree. Understanding where things live is crucial when writing automation scripts or troubleshooting where an application is trying to write logs.
 
 
 
@@ -9,7 +11,7 @@ In Linux, everything is a file, and everything lives under a single root directo
 * **`/bin` & `/usr/bin`**: These contain the executable commands you use daily.
     * **`/bin` (Binaries):** Contains essential command-line tools needed for booting or repairing the system (e.g., `ls`, `cp`, `bash`). If your `/usr` partition fails to mount, these commands are still available.
     * **`/usr` (Unix System Resources):** Originally for user-related programs, but now holds the vast majority of software binaries, libraries, and documentation. You will usually find standard user tools in `/usr/bin` (e.g., `python`, `git`).
-* **`/etc` (Etcetera/Configuration):** This is the nerve center for system configuration. If you are configuring Nginx, setting up systemd services, or managing users, you are working here.
+* **`/etc` (Configuration):** This is the nerve center for system configuration. If you are configuring Nginx, setting up systemd services, or managing users, you are working here.
     * *Example:* Checking `/etc/nginx/nginx.conf` to modify a reverse proxy or `/etc/fstab` to see disk mounts.
 * **`/var` (Variable):** Files that change size and content frequently.
     * **`/var/log`:** The first place you look when something breaks. It holds system and application logs (`syslog`, `auth.log`).
@@ -70,7 +72,7 @@ Each category has three bits: **Read (r)**, **Write (w)**, and **Execute (x)**.
 
 ### **Permission Modification**
 
-You manage these permissions using three key commands. In a CI/CD pipeline, you often use these to ensure the build agent has the right access.
+You manage these permissions using three key commands. This is used to ensure users or groups have the right access.
 
 * **`chmod` (Change Mode):** Changes the r/w/x bits.
     * *Numeric:* `chmod 755 script.sh` (Sets specific permission state).
@@ -83,4 +85,3 @@ You manage these permissions using three key commands. In a CI/CD pipeline, you 
 * **`chgrp` (Change Group):** Changes only the group ownership.
     * *Note:* This is rarely used in isolation anymore, as `chown` handles both user and group (the `:group` part of the syntax).
 
-Would you like me to create a quick practice exercise on debugging a permission error?

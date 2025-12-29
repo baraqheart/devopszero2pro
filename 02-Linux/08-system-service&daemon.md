@@ -1,4 +1,3 @@
-Here is the breakdown of how Linux manages background applications. In the server world, we don't click icons to open apps; we manage "services" (or daemons) that start automatically and stay running.
 
 -----
 
@@ -59,4 +58,3 @@ WantedBy=multi-user.target # Defines the "runlevel" (standard multi-user mode)
 
 **Pro Tip:** After you edit or create a unit file, you **must** run `systemctl daemon-reload`. This tells systemd to scan the disk and pick up your changes. If you forget this, it will keep running the old configuration.
 
-Would you like to move on to **SSH & Remote Access** or **Package Management**?

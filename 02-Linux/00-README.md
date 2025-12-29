@@ -61,7 +61,7 @@
 
 ## **7. Networking on Linux**
 
-* Network configuration (ip, ifconfig, nmcli)
+* Network configuration (ip, ifconfig)
 * DNS configuration (/etc/hosts, /etc/resolv.conf)
 * Network diagnostics (ping, traceroute, mtr)
 * Socket and port analysis (netstat, ss, lsof -i)
@@ -101,7 +101,6 @@
 * Log files location (/var/log)
 * Viewing logs (tail, less, grep)
 * Journald (journalctl commands)
-* Auditing basics (auditd)
 
 ---
 

@@ -1,4 +1,3 @@
-Here is the breakdown of Linux networking. In DevOps, 90% of "application errors" turn out to be networking issues (firewalls, DNS, or wrong ports). Mastering these tools makes you the person who solves the outage.
 
 ---
 
@@ -11,8 +10,11 @@ For a long time, `ifconfig` was the standard, but it is technically deprecated. 
     * **View Routing Table:** `ip route`. This tells you how traffic leaves your box. If you can't reach the internet, check if you have a `default` route listed here.
     * **Modify State:** `ip link set eth0 up` / `down`.
 
-* **`nmcli` (Network Manager CLI)**: While `ip` changes current settings (which reset on reboot), `nmcli` is used to configure persistent connections, especially on RHEL/CentOS systems.
-    * *Example:* `nmcli connection show` lists your active profiles.
+* **nmcli**: nmcli is a             command-line tool for controlling NetworkManager and
+       reporting network status. It can be utilized as a replacement for
+       nm-applet or other graphical clients.  nmcli is used to create,
+       display, edit, delete, activate, and deactivate network connections, as
+       well as control and display network device status. 
 
 > **Note:** If you are on an older system or a quick Docker container, `ifconfig` is still fine to use, but `ip` is what you should script with.
 
@@ -64,6 +66,7 @@ You launched your web server, but you can't access it. Is it actually running? I
 * **`ss` (Socket Statistics)**: The modern replacement for `netstat`. It is faster and handles more connections.
     * *Example:* `ss -tulpn` works exactly like netstat but is preferred on high-traffic servers.
     * *Check established connections:* `ss -s` gives a summary of how many TCP connections are currently open.
+    
 
 * **`lsof` (List Open Files)**: Since "everything is a file," a network connection is just a file.
     * *The Magic Command:* `lsof -i :80`.

@@ -135,7 +135,7 @@ A shell is the command interpreter that is the direct **method of delivery** for
 
   * **Sh (Bourne Shell):** The original shell (often symlinked to Bash in modern systems), used primarily for basic scripting due to its simplicity and ubiquity.
 
-  * *Concept:* While they all deliver commands to the kernel, they differ in syntax, features, and configurability. The choice of shell affects the efficiency of a user's interaction.
+  While they all deliver commands to the kernel, they differ in syntax, features, and configurability. The choice of shell affects the efficiency of a user's interaction.
 
   * *Example (Command - Switching Shells):* To change your login shell to Zsh (or any other installed shell).
 

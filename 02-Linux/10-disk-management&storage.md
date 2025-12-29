@@ -1,12 +1,13 @@
+  
 -----
 
 ### **Disk Identification**
 
-Before you touch anything, you need to identify what you are working with. Using the wrong identifier can lead to formatting the wrong drive, which is a resume-generating event.
+Before you touch anything, you need to identify what you are working with. Using the wrong identifier can lead to formatting the wrong drive, this can be unpleasant.
 
   * **`lsblk` (List Block Devices)**: This is your first stop. It provides a beautiful tree view of your storage devices, showing disks, partitions, and where they are mounted.
       * *Example:* `lsblk` quickly shows you that your new 100GB disk shows up as `sdb` but has no partitions yet.
-  * **`fdisk -l`**: This gives you the nitty-gritty details: sector sizes, disk identifiers, and partition table types (DOS vs. GPT).
+  * **`fdisk -l`**: This gives you the nitty-gritty details: sector sizes, disk identifiers, and partition table types.
   * **`blkid`**: This prints the Universally Unique Identifier (UUID) for your block devices.
       * *Pro Tip:* **Never** mount disks by their name (like `/dev/sdb1`) in configuration files. If you plug in a USB drive or change the slot order, `sdb` might become `sdc`. UUIDs never change. Always use UUIDs for persistent configuration.
 

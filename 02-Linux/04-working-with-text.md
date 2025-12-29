@@ -1,4 +1,3 @@
-Here is a breakdown of how we handle text streams. In Linux, "everything is a file," which means almost everything is a stream of text data. Mastering these tools allows you to manipulate data on the fly without writing heavy Python or Go scripts.
 
 -----
 
@@ -12,7 +11,8 @@ Redirection is about controlling where output goes (Standard Output/stdout) and 
         echo "Maintenance Mode" > /var/www/html/status.txt
         ```
   * **`>>` (Append)** adds output to the end of a file without deleting what is already there. This is safer and used frequently for logging.
-      * *Example:* Adding a new environment variable to your shell configuration.
+      * *Example:* Adding a new environment variable to an existing file or script.
+
         ```bash
         echo "export JAVA_HOME=/usr/lib/jvm/java-11" >> ~/.bashrc
         ```
@@ -92,4 +92,3 @@ These are your "Swiss Army Knives." You will use these to parse logs, check syst
         df -h | awk '$6 == "/" {print $5}'
         ```
 
-Would you like to try combining `awk` and `sort` to analyze a mock server log entry?

@@ -1,6 +1,5 @@
-Here is the breakdown of how to monitor and manage what is actually running on your servers.
 
----
+ ---
 
 ### **Process Management**
 
@@ -57,5 +56,3 @@ Sometimes you run a long script and realize you need your terminal back, or your
     * Type `fg` to bring a background job back to the foreground (so you can `Ctrl+C` it or see the output).
 
 **Pro Tip:** If you are running a critical task (like a database migration) over SSH, do **not** just rely on background jobs. If your internet disconnects, the job dies. Use a terminal multiplexer like `tmux` or `screen` to keep the session alive even if you disconnect.
-
-Would you like to look at the next set of topics, perhaps covering Networking or User Management?
