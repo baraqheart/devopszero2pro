@@ -7,7 +7,7 @@ We covered the mechanics of `chmod` and `chown` earlier, but from a security per
 
   * **The "777" Trap:** Never, ever set permissions to `777` (Read/Write/Execute for Everyone) just to make something work. This allows any user or hacked service on the box to modify or inject malicious code into that file.
   * **The "Root" Trap:** Do not run applications as `root`. If a hacker finds a vulnerability in your Python app running as root, they become root. Create a dedicated user (e.g., `app-user`) and ensure the application only owns the specific directories it needs to write to.
-  * **SUID/SGID Bits:** Watch out for the "s" bit in permissions (e.g., `-rwsr-xr-x`). This allows a standard user to execute a file with the permissions of the file's owner (often root). Hackers hunt for these files to escalate privileges.
+ 
 
 -----
 

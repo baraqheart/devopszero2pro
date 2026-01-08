@@ -31,8 +31,7 @@
 * CIDR notation
 * Subnet masks
 * Subnet calculations (Network address, Broadcast address, Host ranges)
-* VLSM (Variable Length Subnet Masking)
-* Supernetting
+
 
 ---
 
@@ -88,13 +87,9 @@
 
 ---
 
-## **9. NAT, PAT & Internet Gateways**
+## **9. NAT & Internet Gateways**
 
 * NAT purpose
-* SNAT (Source NAT)
-* DNAT (Destination NAT)
-* PAT (Port Address Translation)
-* NAT tables
 * Internet gateways
 * Egress vs ingress flows
 
@@ -108,23 +103,23 @@
 * HTTP status codes
 * HTTPS/TLS (TLS handshake, TLS versions)
 * Certificates (CA, Intermediate CA, Self-signed, Certificate chain)
-* Revocation methods (OCSP, CRL)
+* Revocation methods
+
 
 ---
 
 ## **12. Network Troubleshooting Tools**
 
 * ping
-* traceroute / tracepath
+* traceroute 
 * mtr
 * netstat / ss
 * tcpdump
-* wireshark
 * nslookup
 * dig
 * curl
 * wget
-* Log analysis
+
 
 ---
 
@@ -133,7 +128,6 @@
 * Create subnets and calculate CIDR blocks
 * Configure DNS records and test resolution
 * Capture packets with tcpdump (Filter expressions, Common flags)
-* Analyze traffic with Wireshark
 * Configure firewall rules and test connectivity
 
 

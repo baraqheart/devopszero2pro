@@ -63,5 +63,3 @@ Cron is for **recurring** tasks. Sometimes you just need to run something **once
     * *Management:* Use `atq` to see queued jobs and `atrm <job_id>` to delete them.
 
 * **`batch`**: Similar to `at`, but it doesn't run at a specific time. It runs **when the system load is low** (usually below 0.8). This is great for heavy tasks like video rendering or data processing that you don't want slowing down the server while users are active.
-
-**Would you like to wrap this up with a final practical scenario that combines these skills, or explore how modern tools like Kubernetes replace some of these traditional cron workflows?**

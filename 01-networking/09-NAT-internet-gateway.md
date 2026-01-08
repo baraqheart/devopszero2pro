@@ -5,7 +5,7 @@
 ### **NAT Purpose**
 
 **NAT (Network Address Translation)** 
-Its primary historical purpose was to conserve public IPv4 addresses by allowing an entire private network to use a single public IP address when accessing the internet.
+Its primary purpose was to conserve public IPv4 addresses by allowing an entire private network to use a single public IP address when accessing the internet.
 
 * **Core Function:** It modifies the IP address information in the header of an IP packet as it passes through a routing device.
 

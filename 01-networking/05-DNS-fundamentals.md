@@ -1,5 +1,3 @@
-Understanding **DNS** (Domain Name System) is fundamental for a DevOps engineer, as it governs how users and services locate your infrastructure.
-
 
 ***
 
@@ -8,6 +6,7 @@ Understanding **DNS** (Domain Name System) is fundamental for a DevOps engineer,
 ### **Purpose of DNS**
 
 The primary purpose of DNS is to translate **human-readable domain names** (like `www.example.com`) into **machine-readable IP addresses** (like $93.184.216.34$). Essentially, DNS is the phonebook of the internet, allowing clients to find the servers they need without remembering complex numerical addresses.
+understandign this crutial as it governs how users and services locate your infrastructure.
 
 ---
 

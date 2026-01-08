@@ -1,4 +1,3 @@
-Here is a guide to **Docker Containers**. This is where the action happens—turning a static image into a running, functional application.
 
 -----
 

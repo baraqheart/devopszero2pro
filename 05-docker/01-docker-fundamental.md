@@ -3,7 +3,7 @@
 
 ## Docker Fundamentals
 
-At its core, Docker is a platform that solves the "it works on my machine" problem. It packages an application and all its dependencies into a standardized unit for software development.
+Docker is a platform that solves the "it works on my machine" problem. It packages an application and all its dependencies into a standardized unit for software development.
 
 ### The Core Components
 
@@ -12,7 +12,7 @@ Think of an image as a read-only template or a snapshot. It contains the applica
 * **Example:** An image might contain a specific version of Node.js, your `app.js` source code, and your `package.json` dependencies. It sits dormant on your disk until you decide to run it.
 
 **Docker Containers**
-A container is the runnable instance of an image. When you "start" an image, you get a container. 
+A container is the running instance of an image. When you "start" an image, you get a container. 
 
 It is a lightweight, standalone, and executable package of software. You can have multiple containers running from the same image simultaneously, and they will be isolated from each other.
 
@@ -23,7 +23,7 @@ This is the technology that powers everything. It’s the client-server applicat
 
 ---
 
-### Under the Hood: How it Works
+### How it Works
 
 Docker isn't magic; it’s mostly clever usage of Linux kernel features. It creates an isolated environment for the process without booting a full operating system.
 
@@ -41,8 +41,6 @@ While Namespaces handle what a container can *see*, cgroups (control groups) han
 ### Docker Architecture
 
 Docker uses a client-server architecture. It’s important to understand that the command you type is often distinct from the process doing the work.
-
-
 
 **The Client (`docker`)**
 This is the primary way you interact with Docker (e.g., typing `docker build` or `docker run` in your terminal). The client sends these commands to the Docker Daemon via a REST API.
@@ -83,5 +81,3 @@ Containers share the **Host OS Kernel**. They don't need to boot a new OS; they 
 | **Size** | Gigabytes | Megabytes |
 
 ---
-
-Would you like me to create a practical exercise where we write a Dockerfile and deploy a small application to solidify this?

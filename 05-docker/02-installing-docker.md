@@ -1,4 +1,3 @@
-Here is a guide to installing and configuring **Docker**.
 
 -----
 

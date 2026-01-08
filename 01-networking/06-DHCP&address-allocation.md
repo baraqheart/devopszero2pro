@@ -1,5 +1,3 @@
-**DHCP** is vital for the dynamic management of IP addresses, which is essential for scaling infrastructure. If DHCP fails, endpoints can't get on the network.
-
 
 ***
 

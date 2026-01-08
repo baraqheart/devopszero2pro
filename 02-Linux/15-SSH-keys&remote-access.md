@@ -1,5 +1,4 @@
-SSH (Secure Shell) is the primary way you will interact with Linux servers. It effectively replaces the monitor and keyboard of the machine.
-
+ 
 -----
 
 ### **SSH Configuration**

@@ -1,4 +1,3 @@
-Here is a guide to **Docker Images**, the fundamental building blocks of the container ecosystem.
 
 -----
 
@@ -15,7 +14,7 @@ Images are not monolithic files; they are built from a series of layers.
   * Each instruction in a `Dockerfile` (like `RUN`, `COPY`, `ADD`) creates a new layer.
   * Layers are cached. If you change only the last line of your code, Docker only needs to rebuild that specific top layer, not the entire OS.
   * This makes images lightweight and fast to transfer.
-
+ 
 -----
 
 ## **2. Pulling Images (`docker pull`)**
